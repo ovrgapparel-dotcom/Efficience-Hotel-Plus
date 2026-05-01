@@ -1,5 +1,5 @@
 import React, { useState, useContext, useRef, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Animated, ActivityIndicator, Alert, Dimensions } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Animated, ActivityIndicator, Alert, Dimensions, Image } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { AuthContext } from '../context/AuthContext';
 import { ThemeContext } from '../context/ThemeContext';
@@ -41,8 +41,10 @@ export default function LoginScreen({ navigation }) {
       </TouchableOpacity>
 
       <Animated.View style={[styles.loginBox, { opacity: fadeAnim, transform: [{ translateY }], backgroundColor: colors.card, borderColor: colors.border }]}>
-        <FontAwesome5 name="building" size={48} color={colors.primary} style={{ alignSelf: 'center', marginBottom: 20 }} />
-        <Text style={[styles.title, { color: colors.text }]}>Efficience Hotel <Text style={{ color: colors.secondary }}>+</Text></Text>
+        <Image 
+          source={require('../../assets/logo_eh.png')} 
+          style={{ width: 220, height: 100, alignSelf: 'center', marginBottom: 5, resizeMode: 'contain' }} 
+        />
         <Text style={[styles.subtitle, { color: colors.textMuted }]}>Enterprise Multi-Property Portal</Text>
         
         <View style={styles.inputContainer}>

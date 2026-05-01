@@ -48,10 +48,11 @@ function MainLayout() {
   const { userRole } = useContext(AuthContext);
   const { colors } = useContext(ThemeContext);
 
-  const isManager = userRole === 'MANAGER';
-  const isReception = userRole === 'RECEPTION';
-  const isBarman = userRole === 'BARMAN';
-  const isCleaner = userRole === 'CLEANER';
+  const isOwner = userRole === 'OWNER';
+  const isManager = userRole === 'MANAGER' || isOwner;
+  const isReception = userRole === 'RECEPTION' || isOwner;
+  const isBarman = userRole === 'BARMAN' || isOwner;
+  const isCleaner = userRole === 'CLEANER' || userRole === 'HOUSEKEEPING' || isOwner;
 
   return (
     <Tab.Navigator screenOptions={{ 
