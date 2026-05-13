@@ -11,15 +11,18 @@ import OnboardingModal from "../components/OnboardingModal";
 import DynamicButton from "../components/DynamicButton";
 import DepartmentBanner from "../components/DepartmentBanner";
 import AppFooter from "../components/AppFooter";
+import RoleSwitcherModal from "../components/RoleSwitcherModal";
+
 
 const BANNER_DASHBOARD = require("../../assets/banners/banner_dashboard.png");
 
 export default function DashboardScreen({ navigation }) {
   const { roomsData, restaurantData, hrData, financeData, inventoryData, monthlyInventoryCost, resetAllData, systemSettings, updateSettings } = useContext(DataContext);
   const { isDark, toggleTheme, colors } = useContext(ThemeContext);
-  const { logout, pins, updatePin } = useContext(AuthContext);
+  const { logout, pins, updatePin, switchRole } = useContext(AuthContext);
   const [helpVisible, setHelpVisible] = useState(false);
   const [securityVisible, setSecurityVisible] = useState(false);
+  const [roleSwitcherVisible, setRoleSwitcherVisible] = useState(false);
   const [selectedKpi, setSelectedKpi] = useState(null);
 
   const kpiDefinitions = {
@@ -51,11 +54,26 @@ export default function DashboardScreen({ navigation }) {
 
   const chartFade = useRef(new Animated.Value(0)).current;
   const chartScale = useRef(new Animated.Value(0.95)).current;
+  const kpiAnims = useRef([
+    new Animated.Value(0), new Animated.Value(0), new Animated.Value(0),
+    new Animated.Value(0), new Animated.Value(0), new Animated.Value(0)
+  ]).current;
 
   useEffect(() => {
+    // Cinematic staggered entrance
+    const animations = kpiAnims.map((anim, i) => 
+      Animated.timing(anim, {
+        toValue: 1,
+        duration: 600,
+        delay: i * 100,
+        useNativeDriver: true
+      })
+    );
+
     Animated.parallel([
-      Animated.timing(chartFade, { toValue: 1, duration: 800, useNativeDriver: true }),
+      Animated.timing(chartFade, { toValue: 1, duration: 1200, useNativeDriver: true }),
       Animated.spring(chartScale, { toValue: 1, friction: 8, tension: 40, useNativeDriver: true }),
+      Animated.stagger(100, animations)
     ]).start();
   }, []);
 
@@ -145,7 +163,15 @@ export default function DashboardScreen({ navigation }) {
 
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 15, paddingHorizontal: 5 }}>
         <TouchableOpacity 
-          style={[styles.logoutBtn, { borderColor: colors.border, backgroundColor: 'rgba(255,100,100,0.1)' }]} 
+          style={[styles.logoutBtn, { borderColor: colors.secondary, backgroundColor: 'rgba(212,163,115,0.1)' }]} 
+          onPress={() => setRoleSwitcherVisible(true)}
+        >
+          <FontAwesome5 name="exchange-alt" size={12} color={colors.secondary} />
+          <Text style={{ marginLeft: 8, color: colors.secondary, fontWeight: 'bold', fontSize: 13 }}>Changer Service</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={[styles.logoutBtn, { borderColor: colors.border, backgroundColor: 'rgba(255,100,100,0.1)', marginLeft: 10 }]} 
           onPress={() => {
             if(window.confirm("Verrouiller la session en cours ?")) logout();
           }}
@@ -154,6 +180,12 @@ export default function DashboardScreen({ navigation }) {
           <Text style={{ marginLeft: 8, color: '#ff6b6b', fontWeight: 'bold', fontSize: 13 }}>Verrouiller (PIN)</Text>
         </TouchableOpacity>
       </View>
+
+      <RoleSwitcherModal 
+        visible={roleSwitcherVisible}
+        onClose={() => setRoleSwitcherVisible(false)}
+        onSwitch={(role) => switchRole(role)}
+      />
 
       <OnboardingModal 
         visible={helpVisible} 

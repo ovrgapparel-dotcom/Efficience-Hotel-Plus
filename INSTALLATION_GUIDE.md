@@ -1,6 +1,6 @@
-# Efficience Hotel ERP v2.1 - Guide d'Installation & Déploiement
+# Efficience Hotel Plus v3.0 - Guide d'Installation Cloud
 
-Ce pack contient toutes les instructions nécessaires pour installer, configurer et déployer le système Efficience Hotel ERP v2.1, incluant le moteur IA cross-départemental et les rapports PDF téléchargeables.
+Ce guide contient les instructions pour configurer la plateforme Efficience Hotel Plus v3.0 Cloud, incluant la base de données multi-tenant Supabase et le déploiement Vercel.
 
 ## 1. Prérequis Système
 - **Node.js** : v18 ou supérieur recommandé.

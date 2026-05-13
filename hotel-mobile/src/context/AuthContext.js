@@ -59,6 +59,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const [pins, setPins] = useState({
+    OWNER: '0000',
+    MANAGER: '1234',
+    RECEPTION: '2222',
+    BARMAN: '3333',
+    HOUSEKEEPING: '4444'
+  });
+
+  const updatePin = (role, newPin) => {
+    setPins(prev => ({ ...prev, [role]: newPin }));
+  };
+
+  const switchRole = (role) => {
+    setUserRole(role);
+  };
+
   const loginWithEmail = async (email, password) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
@@ -69,7 +85,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ userRole, session, hotelId, isLoading: loading, loginWithEmail, logout }}>
+    <AuthContext.Provider value={{ userRole, session, hotelId, pins, updatePin, switchRole, isLoading: loading, loginWithEmail, logout }}>
       {children}
     </AuthContext.Provider>
   );

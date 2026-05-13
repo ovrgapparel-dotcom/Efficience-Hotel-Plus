@@ -90,7 +90,7 @@ export const generateHotelReport = ({ roomsData, restaurantData, hrData, finance
       <h1>Rapport Exécutif</h1>
       <div class="subtitle">Généré le ${new Date().toLocaleString('fr-FR')} | Période : ${date}</div>
     </div>
-    <img src="https://efficience-hotel-web.vercel.app/logo_eh.png" class="header-logo" alt="Efficience Hotel Logo" />
+    <img src="https://efficience-hotel-plus.vercel.app/assets/logo_eh_plus.png" class="header-logo" alt="Efficience Hotel Logo" />
   </div>
 
   <div class="kpi-grid">
@@ -154,7 +154,7 @@ export const generateHotelReport = ({ roomsData, restaurantData, hrData, finance
       },
       options: {
         responsive: true,
-        animation: { duration: 1500, easing: 'easeOutQuart' },
+        animation: false,
         plugins: {
           legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 10, weight: 'bold' } } }
         }

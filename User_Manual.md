@@ -1,6 +1,6 @@
-# Manuel de l'Utilisateur - Efficience Hotel ERP v2.1 (Premium Enterprise)
+# Manuel de l'Utilisateur - Efficience Hotel Plus v3.0 (Enterprise Cloud)
 
-Bienvenue dans **Efficience Hotel**, votre système intelligent de planification des ressources hôtelières. Cette version intègre une sécurité bancaire, un moteur d'intelligence artificielle cross-départemental (SAP), une automatisation complète du cycle de vie des chambres, et un système de rapports PDF téléchargeables pour chaque département.
+Bienvenue dans **Efficience Hotel Plus**, votre plateforme d'intelligence exécutive multi-propriétés. Cette version v3.0 Cloud intègre une architecture multi-tenant (Supabase), une sécurité centralisée, et le moteur d'intelligence artificielle Executive Intelligence.
 
 ---
 
@@ -8,10 +8,10 @@ Bienvenue dans **Efficience Hotel**, votre système intelligent de planification
 
 L'accès au système est protégé par un processus en deux étapes :
 
-1. **Sélection du Rôle** : Choisissez votre département (Admin, Réception, Bar/Restaurant, Entretien).
-2. **Code PIN** : Entrez votre code personnel à 4 chiffres.
-   - **Master Key** : Le code `OV99` permet un accès administrateur total en toute circonstance.
-   - **Gestion des PINs** : Les administrateurs peuvent modifier les codes d'accès depuis l'onglet `Admin` > `Gestion Sécurité`.
+1. **Connexion Cloud** : Authentification par Email & Mot de passe via Supabase.
+2. **Sélecteur de Service** : Basculez entre les rôles (Propriétaire, Admin, Réception, etc.) via un code PIN sécurisé.
+   - **Gestion des PINs** : Les administrateurs peuvent modifier les codes d'accès depuis le Dashboard > `Gestion Sécurité & PINs`.
+   - **Verrouillage** : Bouton `Verrouiller (PIN)` pour sécuriser instantanément la session.
 
 ---
 
@@ -89,14 +89,13 @@ L'interface de vente et restauration (POS).
 
 Chaque section dispose d'un panneau **« Télécharger Rapport »** offrant :
 
-- **Filtrage par période** :
-  - `Jour` — Dernières 24 heures
-  - `Semaine` — 7 derniers jours
-  - `Mois` — 30 derniers jours
-  - `Tout` — Historique complet
-- **Génération PDF** : Rapport formaté avec tableau, totaux et branding Efficience Hotel.
-- **Partage** : Le PDF peut être partagé, imprimé ou sauvegardé directement depuis l'appareil.
+- **Filtrage par période** : Jour, Semaine, Mois, ou Historique Complet.
+- **Moteur de Rapports Avancés** : Génération de PDF haute fidélité avec graphiques `Chart.js`, KPIs consolidés et projections financières.
+- **Branding Officiel** : Tous les rapports incluent le logo certifié 1-2-3-4-5 étoiles d'Efficience Hotel Plus.
+- **Partage Cloud** : Partage natif via iOS/Android ou impression directe via le protocole thermique.
 
 ---
 
-*Efficience Hotel ERP v2.1 — Propulsé par OVRG Apparel & Intelligence — 2026*
+---
+
+*Efficience Hotel Plus v3.0 — Propulsé par OVRG Apparel & Intelligence — 2026*
